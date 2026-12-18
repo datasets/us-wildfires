@@ -1,0 +1,150 @@
+{
+  "name": "us-wildfires",
+  "title": "US wildfires and acres burned",
+  "description": "How many wildfires the US has each year and how much land they burn, since 1983. Fires are no more common than in the late 1980s, but they now burn more than twice the area: 7 million acres a year on average.",
+  "keywords": [
+    "us wildfires per year",
+    "acres burned by wildfires",
+    "wildfire statistics",
+    "nifc wildfire data",
+    "wildfire trends united states",
+    "number of wildfires"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government (National Interagency Fire Center, National Interagency Coordination Center).",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Interagency Fire Center, Wildfires and Acres: Total Wildland Fires and Acres (1983-2025), source National Interagency Coordination Center",
+      "path": "https://www.nifc.gov/fire-information/statistics/wildfires"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 43,
+      "key": "year",
+      "dateField": "year",
+      "maxKeyLoss": 0
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-wildfires.csv",
+      "name": "wildfires-per-year",
+      "title": "US wildland fires and acres burned per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "fires",
+            "type": "integer",
+            "description": "Number of wildland fires reported nationally (all agencies, federal, state and other) in the year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "acres",
+            "type": "integer",
+            "description": "Acres burned by those fires.",
+            "unit": "acres",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "acres_per_fire",
+            "type": "number",
+            "description": "Acres divided by fires, one decimal (our calculation).",
+            "unit": "acres"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "NIFC's footnote for the year, where it has one (2004: excludes North Carolina state lands); otherwise empty."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "acres-burned",
+      "title": "US wildfires now burn more than twice the area they did in the late 1980s, from fewer fires",
+      "description": "Acres burned by wildfires each year, in millions. Average 1985-1994: 3.0 million acres from 73,000 fires a year; 2016-2025: 7.1 million acres from 63,000 fires.",
+      "resources": [
+        "wildfires-per-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.acres) / 1000000",
+            "as": "million_acres"
+          },
+          {
+            "calculate": "toNumber(datum.fires)",
+            "as": "fire_count"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "toNumber(datum.label) % 5 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "million_acres",
+            "type": "quantitative",
+            "title": "Acres burned (millions)"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "million_acres",
+              "title": "Million acres",
+              "format": ".1f"
+            },
+            {
+              "field": "fire_count",
+              "title": "Fires",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

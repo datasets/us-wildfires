@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "wildfires.html",
+      "url": "https://www.nifc.gov/fire-information/statistics/wildfires",
+      "bytes": 218739,
+      "sha256": "f6e3580ef47c99991f56597ae2ae7d8cffd33884f25f25721211c0bd3c88d7b1"
+    }
+  ]
+}
