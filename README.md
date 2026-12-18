@@ -1,4 +1,4 @@
-How many wildfires the US has each year and how much land they burn, since 1983. Fires are no more common than in the late 1980s, but they now burn more than twice the area: 7 million acres a year on average. The official national count from the National Interagency Fire Center (NIFC).
+US wildfires now burn more than twice the area they did in the late 1980s, about 7 million acres a year on average, yet fires are no more common. How many wildfires the US has each year and how much land they burn, since 1983: the official national count from the National Interagency Fire Center (NIFC).
 
 Updated annually when NIFC publishes the year's figures (see Upkeep).
 
